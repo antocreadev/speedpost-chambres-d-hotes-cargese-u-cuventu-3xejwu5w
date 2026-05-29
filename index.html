@@ -406,21 +406,8 @@
 <script type="module">
   document.documentElement.classList.add('js-ready');
 
-  import { animate, inView, scroll } from 'https://cdn.jsdelivr.net/npm/motion@10.18.0/+esm';
-  import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/+esm';
-
-  const lenis = new Lenis({ duration: 1.25, smoothWheel: true });
-  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
-  requestAnimationFrame(raf);
-
-  // anchors via lenis
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const id = a.getAttribute('href');
-      const target = document.querySelector(id);
-      if (target){ e.preventDefault(); lenis.scrollTo(target, { offset: -10 }); }
-    });
-  });
+  import { animate, inView } from 'https://cdn.jsdelivr.net/npm/motion@10.18.0/+esm';
+  // Scroll 100% natif : ancres via CSS html{scroll-behavior:smooth}. Aucun smooth-scroll JS, aucun effet colle a la position de scroll.
 
   // reveals
   inView('[data-reveal]', el => {
@@ -434,12 +421,7 @@
             { duration:0.45, delay: 0.25 + i*0.05, easing:[0.2,0.7,0.2,1] });
   });
 
-  // hero parallax
-  const hero = document.querySelector('#hero-image');
-  if (hero) scroll(animate(hero, { transform:['translateY(0)','translateY(-9%)'] }),
-                   { target: document.querySelector('#le-portail'), offset:['start start','end start'] });
-
-  // FIL DU SENTIER : bornes-jalons + remplissage au scroll
+  // FIL DU SENTIER : bornes-jalons + remplissage one-shot
   const sections = Array.from(document.querySelectorAll('section[data-mark]'));
   const VB = 1000;
   const marksGroup = document.getElementById('trail-marks');
@@ -473,36 +455,34 @@
     markEls.push(c);
   });
 
+  // Remplissage one-shot : la portion doree avance quand une section entre dans le viewport.
+  // Declenche par inView (jamais scrubbe sur la position exacte du scroll).
   const fill = document.getElementById('trail-fill');
-  let active = -1;
-  function updateTrail(){
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-    fill.setAttribute('height', (VB * p).toFixed(1));
-    // borne active = derniere section passee
-    let idx = 0;
-    sections.forEach((sec, i) => {
-      const r = sec.getBoundingClientRect();
-      if (r.top <= window.innerHeight * 0.4) idx = i;
+  const n = sections.length;
+  let reached = -1;
+  function advanceTo(idx){
+    if (idx <= reached) return;
+    reached = idx;
+    const fromH = parseFloat(fill.getAttribute('height')) || 0;
+    const toH = idx >= n - 1 ? VB : VB * (idx / (n - 1));
+    animate(fromH, Math.max(fromH, toH), {
+      duration: 0.55, easing: [0.2, 0.7, 0.2, 1],
+      onUpdate: v => fill.setAttribute('height', v.toFixed(1)),
     });
-    if (idx !== active){
-      markEls.forEach((c, i) => {
-        const on = i <= idx;
-        c.setAttribute('fill', on ? '#C9923E' : '#EFEDE4');
-        c.setAttribute('stroke', on ? '#C9923E' : '#D6D0BF');
-        if (i === idx){
-          c.style.transform = 'scale(1.15)';
-          setTimeout(() => { c.style.transform = 'scale(1)'; }, 320);
-        } else {
-          c.style.transform = 'scale(1)';
-        }
-      });
-      active = idx;
+    markEls.forEach((c, i) => {
+      const on = i <= idx;
+      c.setAttribute('fill', on ? '#C9923E' : '#EFEDE4');
+      c.setAttribute('stroke', on ? '#C9923E' : '#D6D0BF');
+    });
+    const cur = markEls[idx];
+    if (cur){
+      cur.style.transform = 'scale(1.15)';
+      setTimeout(() => { cur.style.transform = 'scale(1)'; }, 320);
     }
   }
-  lenis.on('scroll', updateTrail);
-  window.addEventListener('resize', updateTrail);
-  updateTrail();
+  sections.forEach((sec, i) => {
+    inView(sec, () => advanceTo(i), { margin: '0px 0px -40% 0px' });
+  });
 
   // HEURES CANONIALES
   const HOURS = [
