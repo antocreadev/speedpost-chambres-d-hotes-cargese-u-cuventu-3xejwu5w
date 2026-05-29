@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>U Cuventu Di Paomia, chambres d'hôtes a Cargese (Corse)</title>
+<meta name="description" content="Ancien couvent grec restaure au bout du chemin de Paomia, a Cargese. Chambres, roulotte, piscine chauffee et table d'hotes du potager. 4,9/5 sur 54 avis."/>
+<meta name="theme-color" content="#EFEDE4"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./tailwind.css"/>
+<style>
+  :root{
+    --bg:#EFEDE4; --ink:#26352A; --ink-2:#6E7466; --accent:#C9923E; --line:#D6D0BF;
+  }
+  html{scroll-behavior:smooth;}
+  html,body{background:var(--bg);color:var(--ink);}
+  body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  .font-display{font-family:'Cormorant Garamond',Georgia,serif;}
+  .font-mono{font-family:'IBM Plex Mono',ui-monospace,monospace;}
+
+  /* grain pierre + lumiere du soir, fixe derriere tout le contenu */
+  .stone-grain{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(201,146,62,.06) 0%, transparent 55%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.04'/></svg>");
+    mix-blend-mode:multiply;opacity:.85;}
+
+  /* inscription lapidaire */
+  .lapidary{text-shadow:0 1px 0 rgba(255,255,255,.55), 0 -1px 0 rgba(38,53,42,.22);}
+  .lapidary-light{text-shadow:0 1px 2px rgba(0,0,0,.45), 0 2px 18px rgba(0,0,0,.35);}
+
+  /* hero scrim permanent */
+  .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(70% 50% at 50% 50%, rgba(20,28,21,.40) 0%, transparent 72%),
+      linear-gradient(180deg, rgba(20,28,21,.60) 0%, rgba(20,28,21,.22) 20%, rgba(20,28,21,.18) 40%, rgba(20,28,21,.48) 62%, rgba(20,28,21,.72) 82%, rgba(20,28,21,.86) 100%);}
+  #hero-image{filter:brightness(.84) saturate(1.05) contrast(1.04);}
+  #le-portail p{text-shadow:0 1px 16px rgba(12,18,13,.9), 0 1px 3px rgba(12,18,13,.75);}
+  #le-portail p:first-of-type{text-shadow:0 1px 2px rgba(12,18,13,.95), 0 0 10px rgba(12,18,13,.9), 0 0 22px rgba(12,18,13,.8);}
+
+  /* reveals robustes */
+  .js-ready [data-reveal]{opacity:0;transform:translateY(16px);animation:autoreveal .55s ease-out .12s forwards;}
+  @keyframes autoreveal{to{opacity:1;transform:translateY(0)}}
+
+  /* H1 grave lettre par lettre */
+  .grave span{display:inline-block;opacity:1;}
+  .js-ready .grave span{opacity:0;transform:translateY(10px);}
+
+  /* fil du sentier */
+  #trail{position:fixed;top:0;left:0;height:100vh;width:64px;z-index:30;pointer-events:none;}
+  #trail .label{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.22em;
+    fill:var(--ink-2);text-transform:uppercase;}
+  @media (max-width:768px){#trail{width:22px;} #trail .label{display:none;}}
+
+  /* cards pierre */
+  .stone-card{border:1px solid var(--line);border-radius:3px 6px 2px 5px;
+    background:rgba(255,255,255,.28);transition:transform .2s ease, box-shadow .2s ease;position:relative;overflow:hidden;}
+  .stone-card::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(0deg, rgba(201,146,62,.10), transparent 60%);
+    opacity:0;transition:opacity .25s ease;pointer-events:none;}
+  .stone-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px -22px rgba(38,53,42,.45);}
+  .stone-card:hover::after{opacity:1;}
+
+  .chip{background:rgba(20,28,21,.42);backdrop-filter:blur(4px);color:#fff;border-radius:999px;}
+  .btn-accent{background:var(--accent);color:#fff;border-radius:2px 5px 3px 4px;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;}
+  .btn-accent:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(201,146,62,.8);background:#b9842f;}
+  .btn-ghost{border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:2px 5px 3px 4px;transition:background .18s ease, transform .18s ease;}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px);}
+
+  .canon{background:rgba(38,53,42,.06);border:1px solid var(--line);border-radius:3px 6px 2px 5px;}
+
+  .map-frame{filter:sepia(.12) saturate(.9);border-radius:4px 8px 3px 6px;}
+  ::selection{background:rgba(201,146,62,.32);}
+</style>
+</head>
+<body>
+
+<div class="stone-grain" aria-hidden="true"></div>
+
+<!-- FIL DU SENTIER (fixe, se colore au scroll) -->
+<svg id="trail" viewBox="0 0 64 1000" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <clipPath id="trailClip">
+      <path d="M32 0 C 18 90, 46 170, 30 260 S 16 430, 34 520 S 50 700, 28 800 S 18 940, 32 1000" />
+    </clipPath>
+  </defs>
+  <!-- chemin a venir (pointille) -->
+  <path d="M32 0 C 18 90, 46 170, 30 260 S 16 430, 34 520 S 50 700, 28 800 S 18 940, 32 1000"
+        fill="none" stroke="#D6D0BF" stroke-width="2.4" stroke-dasharray="3 7" stroke-linecap="round"/>
+  <!-- chemin parcouru (or, masque par hauteur) -->
+  <g clip-path="url(#trailClip)">
+    <rect id="trail-fill" x="0" y="0" width="64" height="0" fill="#C9923E"/>
+  </g>
+  <!-- bornes-jalons -->
+  <g id="trail-marks"></g>
+</svg>
+
+<!-- HEURE CANONIALE -->
+<div class="fixed top-4 right-4 z-40 text-right pointer-events-none select-none" data-reveal>
+  <div id="canon-name" class="font-display text-base sm:text-lg leading-none text-ink">Tierce</div>
+  <div id="canon-time" class="font-mono text-[10px] tracking-[.18em] text-ink-2 mt-1">--:--</div>
+</div>
+
+<main class="relative z-10">
+
+  <!-- 1. LE PORTAIL (hero) -->
+  <section id="le-portail" data-mark="LE PORTAIL" class="relative min-h-[92vh] flex items-end overflow-hidden">
+    <img id="hero-image" src="./assets/images/reel-facade.jpg" loading="eager" fetchpriority="high"
+         alt="Facade en pierre seche du couvent U Cuventu Di Paomia, jardin fleuri et maquis, Cargese"
+         class="absolute inset-0 w-full h-[112%] object-cover"/>
+    <div class="scrim"></div>
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 pb-16 sm:pb-24 pl-12 sm:pl-16">
+      <p class="font-mono text-[11px] sm:text-xs tracking-[.24em] uppercase text-[#FFE7B8] lapidary-light" data-reveal>
+        Chambres d'hotes · Cargese · Corse-du-Sud
+      </p>
+      <h1 class="grave font-display font-semibold text-white leading-[.92] mt-4 lapidary-light"
+          style="font-size:clamp(2.6rem,9vw,5.6rem)" aria-label="U Cuventu">
+        <span style="--i:0">U</span><span style="--i:1">&nbsp;</span><span style="--i:2">C</span><span style="--i:3">u</span><span style="--i:4">v</span><span style="--i:5">e</span><span style="--i:6">n</span><span style="--i:7">t</span><span style="--i:8">u</span>
+      </h1>
+      <p class="font-display italic text-white/95 mt-1 lapidary-light" style="font-size:clamp(1.4rem,4vw,2.4rem)" data-reveal>Di Paomia</p>
+      <p class="text-white mt-6 max-w-xl leading-relaxed lapidary-light" style="font-size:clamp(1.05rem,2vw,1.3rem)" data-reveal>
+        Au bout du chemin, a chaque pas, a chaque instant, vous decouvrez le couvent.
+      </p>
+      <div class="flex flex-wrap items-center gap-4 mt-8" data-reveal>
+        <a href="#le-cloitre" class="btn-accent font-mono text-xs tracking-[.16em] uppercase px-6 py-3.5">Reserver votre sejour</a>
+        <a href="#le-chemin" class="btn-ghost font-mono text-xs tracking-[.16em] uppercase px-6 py-3.5">Decouvrir le lieu</a>
+        <span class="chip font-mono text-xs px-4 py-2.5 inline-flex items-center gap-2">
+          <span class="text-[#FFC764]">★</span> 4,9/5 · 54 avis
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LE CHEMIN (manifeste) -->
+  <section id="le-chemin" data-mark="LE CHEMIN" class="relative py-24 sm:py-32 px-6 sm:px-10">
+    <div class="max-w-prose mx-auto text-center">
+      <svg class="mx-auto mb-8 w-16 h-16" viewBox="0 0 64 64" fill="none" aria-hidden="true" data-reveal>
+        <path d="M8 56 C 22 48, 30 36, 34 18" stroke="#6E7466" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M34 18 c 4 -3, 11 -3, 14 1 c -5 2, -10 2, -14 -1Z" stroke="#6E7466" stroke-width="1.2" fill="none"/>
+        <path d="M30 28 c -4 -2, -10 -1, -13 3 c 5 1, 10 1, 13 -3Z" stroke="#6E7466" stroke-width="1.2" fill="none"/>
+        <path d="M32 22 c 4 -2, 10 -1, 13 3 c -5 1, -10 0, -13 -3Z" stroke="#6E7466" stroke-width="1.2" fill="none"/>
+        <path d="M27 38 c -4 -2, -10 -1, -13 3 c 5 1, 10 1, 13 -3Z" stroke="#6E7466" stroke-width="1.2" fill="none"/>
+      </svg>
+      <h2 class="font-display font-semibold lapidary leading-tight" style="font-size:clamp(1.9rem,4.5vw,3rem)" data-reveal>
+        Huit cents metres de chemin de terre,
+        puis le silence.
+      </h2>
+      <p class="text-ink-2 mt-7 leading-[1.85]" style="font-size:clamp(1.05rem,2vw,1.2rem)" data-reveal>
+        <span class="font-display text-5xl sm:text-6xl float-left mr-3 mt-1 leading-[.7] text-accent lapidary">A</span>
+        trois kilometres du village de Cargese, la route laisse place a la terre. Les oliviers centenaires se referment au-dessus de vous, le maquis embaume, la mer scintille en contrebas. Au dernier virage, la pierre apparait : un ancien couvent grec, restaure avec patience, ouvert au voyageur. Ici, le temps ralentit au rythme du soleil.
+      </p>
+    </div>
+    <!-- divider joint de pierre seche -->
+    <div class="max-w-3xl mx-auto mt-16" aria-hidden="true">
+      <svg viewBox="0 0 600 22" class="w-full h-5" fill="none">
+        <rect x="2" y="6" width="58" height="12" rx="3" stroke="#D6D0BF" stroke-width="1.2"/>
+        <rect x="64" y="4" width="40" height="14" rx="3" stroke="#D6D0BF" stroke-width="1.2"/>
+        <rect x="108" y="7" width="72" height="11" rx="3" stroke="#D6D0BF" stroke-width="1.2"/>
+        <rect x="184" y="5" width="50" height="13" rx="3" stroke="#D6D0BF" stroke-width="1.2"/>
+        <rect x="238" y="7" width="64" height="11" rx="3" stroke="#D6D0BF" stroke-width="1.2"/>
+        <rect x="306" y="4" width="44" height="14" rx="3" stroke="#D6D0BF" stroke-width="1.2"/>
+        <rect x="354" y="7" width="70" height="11" rx="3" stroke="#D6D0BF" stroke-width="1.2"/>
+        <rect x="428" y="5" width="48" height="13" rx="3" stroke="#D6D0BF" stroke-width="1.2"/>
+        <rect x="480" y="7" width="60" height="11" rx="3" stroke="#D6D0BF" stroke-width="1.2"/>
+        <rect x="544" y="5" width="54" height="13" rx="3" stroke="#D6D0BF" stroke-width="1.2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3. LE COUVENT (histoire, split desaligne) -->
+  <section id="le-couvent" data-mark="LE COUVENT" class="relative py-20 sm:py-28 px-6 sm:px-10">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 md:gap-14 items-center">
+      <div class="md:col-span-5 md:pl-6" data-reveal>
+        <p class="font-mono text-[11px] tracking-[.22em] uppercase text-accent">L'heritage</p>
+        <h2 class="font-display font-semibold lapidary mt-3 leading-tight" style="font-size:clamp(1.9rem,4.5vw,3rem)">
+          Un couvent grec, au coeur de Cargese
+        </h2>
+        <p class="text-ink-2 mt-6 leading-[1.8] text-[1.05rem]">
+          U Cuventu signifie le couvent, en langue corse. Cargese fut fondee en 1675 par des refugies grecs de Vitylo, qui dresserent ici deux eglises cote a cote, latine et grecque orthodoxe. Cet ancien couvent garde la memoire de cette histoire singuliere.
+        </p>
+        <p class="text-ink-2 mt-4 leading-[1.8] text-[1.05rem]">
+          Restaure pierre par pierre, il ouvre aujourd'hui ses chambres parmi les oliviers, face au golfe. La pierre seche y reste chaude au soleil du soir, fraiche a l'ombre du maquis.
+        </p>
+      </div>
+      <div class="md:col-span-7 md:translate-y-6" data-reveal>
+        <div class="border border-line p-2" style="border-radius:4px 8px 3px 6px;background:rgba(255,255,255,.3)">
+          <img src="./assets/images/oliviers.jpg" loading="lazy"
+               alt="Maison de pierre mediterraneenne parmi les oliviers centenaires"
+               class="w-full aspect-[4/3] object-cover" style="border-radius:2px 5px 2px 4px;filter:saturate(1.04) contrast(1.02)"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LES HOTES -->
+  <section id="les-hotes" data-mark="LES HOTES" class="relative py-20 sm:py-28 px-6 sm:px-10">
+    <div class="max-w-5xl mx-auto text-center mb-12 md:pl-6">
+      <p class="font-mono text-[11px] tracking-[.22em] uppercase text-accent" data-reveal>Vos hotes</p>
+      <h2 class="font-display font-semibold lapidary mt-3" style="font-size:clamp(1.9rem,4.5vw,3rem)" data-reveal>Francois &amp; Coco</h2>
+      <p class="text-ink-2 mt-4 max-w-xl mx-auto leading-relaxed" data-reveal>Hotes et producteurs. Ce que vous trouverez dans votre assiette, ils l'ont fait pousser, eleve ou cuisine, a quelques pas de votre chambre.</p>
+    </div>
+    <div class="max-w-5xl mx-auto grid sm:grid-cols-2 gap-6 md:pl-6">
+      <article class="stone-card p-8" data-reveal>
+        <svg class="w-10 h-10 mb-5" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M8 40 C 16 34, 22 26, 26 14" stroke="#6E7466" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M26 14 c 3 -2, 8 -2, 10 1 c -4 2, -7 1, -10 -1Z" stroke="#6E7466" stroke-width="1.1" fill="none"/>
+          <path d="M23 22 c -3 -1, -7 -1, -9 2 c 4 1, 7 0, 9 -2Z" stroke="#6E7466" stroke-width="1.1" fill="none"/>
+        </svg>
+        <h3 class="font-display font-semibold lapidary text-2xl">Francois</h3>
+        <p class="text-ink-2 mt-3 leading-[1.8]">Il faconne les produits corses typiques, veille sur le troupeau de moutons et le poulailler. Avec lui, le terroir n'est pas un mot : c'est un quotidien partage avec bonne humeur.</p>
+      </article>
+      <article class="stone-card p-8" data-reveal>
+        <svg class="w-10 h-10 mb-5" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M8 40 C 16 34, 22 26, 26 14" stroke="#6E7466" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M26 14 c 3 -2, 8 -2, 10 1 c -4 2, -7 1, -10 -1Z" stroke="#6E7466" stroke-width="1.1" fill="none"/>
+          <path d="M23 22 c 3 -1, 7 -1, 9 2 c -4 1, -7 0, -9 -2Z" stroke="#6E7466" stroke-width="1.1" fill="none"/>
+        </svg>
+        <h3 class="font-display font-semibold lapidary text-2xl">Coco</h3>
+        <p class="text-ink-2 mt-3 leading-[1.8]">Cuisiniere d'exception, elle compose chaque soir avec les legumes du potager arrose a l'eau de source. Une cuisine vivante, genereuse, saluee par tous ceux qui s'attablent.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. LA TABLE -->
+  <section id="la-table" data-mark="LA TABLE" class="relative py-24 sm:py-32 overflow-hidden" style="background:linear-gradient(0deg, rgba(201,146,62,.06), rgba(201,146,62,.04))">
+    <!-- grand rameau filigrane -->
+    <svg class="absolute -right-10 top-10 w-72 h-72 opacity-[.07] pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <path d="M20 180 C 70 140, 110 90, 150 20" stroke="#26352A" stroke-width="2" stroke-linecap="round"/>
+      <path d="M150 20 c 14 -8, 34 -6, 44 6 c -18 8, -32 4, -44 -6Z" stroke="#26352A" stroke-width="1.6" fill="none"/>
+      <path d="M120 60 c -16 -6, -34 -2, -44 12 c 18 6, 32 2, 44 -12Z" stroke="#26352A" stroke-width="1.6" fill="none"/>
+      <path d="M135 42 c 16 -6, 34 -2, 44 12 c -18 6, -32 2, -44 -12Z" stroke="#26352A" stroke-width="1.6" fill="none"/>
+      <path d="M95 95 c -16 -6, -34 -2, -44 12 c 18 6, 32 2, 44 -12Z" stroke="#26352A" stroke-width="1.6" fill="none"/>
+    </svg>
+    <div class="relative max-w-6xl mx-auto px-6 sm:px-10 grid md:grid-cols-12 gap-10 md:gap-14 items-center md:pl-6">
+      <div class="md:col-span-6 order-2 md:order-1">
+        <div class="border border-line p-2" style="border-radius:8px 4px 6px 3px;background:rgba(255,255,255,.3)" data-reveal>
+          <img src="./assets/images/table-hotes.jpg" loading="lazy"
+               alt="Table d'hotes dressee, cuisine du terroir mediterraneen"
+               class="w-full aspect-[5/4] object-cover" style="border-radius:6px 3px 4px 2px;filter:saturate(1.05) contrast(1.02)"/>
+        </div>
+      </div>
+      <div class="md:col-span-6 order-1 md:order-2">
+        <p class="font-mono text-[11px] tracking-[.22em] uppercase text-accent" data-reveal>Le diner du soir</p>
+        <h2 class="font-display font-semibold lapidary mt-3 leading-tight" style="font-size:clamp(1.9rem,4.5vw,3rem)" data-reveal>La table d'hotes</h2>
+        <p class="text-ink-2 mt-6 leading-[1.85] text-[1.05rem]" data-reveal>
+          Le soir, on s'attable ensemble. L'aperitif et le vin sont compris, les legumes viennent du potager, la viande du troupeau, les oeufs du poulailler. Un circuit court integral, du jardin a l'assiette, partage a la lumiere doree du couchant.
+        </p>
+        <ul class="mt-7 space-y-3 text-ink leading-relaxed" data-reveal>
+          <li class="flex gap-3"><span class="text-accent mt-1">✦</span> Aperitif et vin inclus au diner</li>
+          <li class="flex gap-3"><span class="text-accent mt-1">✦</span> Potager arrose a l'eau de source</li>
+          <li class="flex gap-3"><span class="text-accent mt-1">✦</span> Poulailler et troupeau de moutons de la propriete</li>
+          <li class="flex gap-3"><span class="text-accent mt-1">✦</span> Petit-dejeuner continental face a la mer</li>
+        </ul>
+        <a href="#le-cloitre" class="inline-block mt-8 btn-accent font-mono text-xs tracking-[.16em] uppercase px-6 py-3.5" data-reveal>Reserver votre table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LES CHAMBRES -->
+  <section id="les-chambres" data-mark="LES CHAMBRES" class="relative py-20 sm:py-28 px-6 sm:px-10">
+    <div class="max-w-6xl mx-auto md:pl-6">
+      <div class="text-center mb-12">
+        <p class="font-mono text-[11px] tracking-[.22em] uppercase text-accent" data-reveal>Sejourner</p>
+        <h2 class="font-display font-semibold lapidary mt-3" style="font-size:clamp(1.9rem,4.5vw,3rem)" data-reveal>Les hebergements</h2>
+        <p class="text-ink-2 mt-4 max-w-xl mx-auto leading-relaxed" data-reveal>Quatre maniere de poser ses valises au couvent, jusqu'a douze personnes, autour d'une piscine chauffee en travertin.</p>
+      </div>
+
+      <div class="border border-line p-2 mb-10" style="border-radius:8px 4px 6px 3px;background:rgba(255,255,255,.3)" data-reveal>
+        <img src="./assets/images/reel-piscine-roulotte.png" loading="lazy"
+             alt="Piscine chauffee en travertin et roulotte traditionnelle, domaine U Cuventu"
+             class="w-full aspect-[16/9] object-cover" style="border-radius:6px 3px 4px 2px;filter:saturate(1.05) contrast(1.02)"/>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="stone-card p-7" data-reveal>
+          <p class="font-mono text-[10px] tracking-[.2em] uppercase text-accent">2 places</p>
+          <h3 class="font-display font-semibold lapidary text-2xl mt-2">Chambre double</h3>
+          <p class="text-ink-2 mt-3 leading-relaxed text-[.98rem]">Une premiere chambre pour deux, ouverte sur les oliviers et la fraicheur de la pierre.</p>
+        </article>
+        <article class="stone-card p-7" data-reveal>
+          <p class="font-mono text-[10px] tracking-[.2em] uppercase text-accent">2 places</p>
+          <h3 class="font-display font-semibold lapidary text-2xl mt-2">Chambre double</h3>
+          <p class="text-ink-2 mt-3 leading-relaxed text-[.98rem]">Une seconde chambre pour deux, calme et lumineuse, au plus pres du jardin.</p>
+        </article>
+        <article class="stone-card p-7" data-reveal>
+          <p class="font-mono text-[10px] tracking-[.2em] uppercase text-accent">4 places</p>
+          <h3 class="font-display font-semibold lapidary text-2xl mt-2">Chambre familiale</h3>
+          <p class="text-ink-2 mt-3 leading-relaxed text-[.98rem]">Pensee pour la famille ou les amis, jusqu'a quatre personnes sous les memes voutes de pierre.</p>
+        </article>
+        <article class="stone-card p-7" data-reveal>
+          <p class="font-mono text-[10px] tracking-[.2em] uppercase text-accent">4 places</p>
+          <h3 class="font-display font-semibold lapidary text-2xl mt-2">La roulotte</h3>
+          <p class="text-ink-2 mt-3 leading-relaxed text-[.98rem]">Une roulotte traditionnelle avec coin repas, kitchenette, chambre double et lits superposes. Originale et joyeuse.</p>
+        </article>
+      </div>
+      <p class="text-center font-display italic text-ink-2 mt-8 text-xl" data-reveal>Jusqu'a douze personnes accueillies sur le domaine.</p>
+    </div>
+  </section>
+
+  <!-- 7. LE DOMAINE -->
+  <section id="autour" data-mark="LE DOMAINE" class="relative py-20 sm:py-28 px-6 sm:px-10">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 md:gap-14 items-center md:pl-6">
+      <div class="md:col-span-6" data-reveal>
+        <div class="border border-line p-2" style="border-radius:4px 8px 3px 6px;background:rgba(255,255,255,.3)">
+          <img src="./assets/images/maquis-mer.jpg" loading="lazy"
+               alt="Maquis corse et golfe de Cargese"
+               class="w-full aspect-[4/3] object-cover" style="border-radius:2px 5px 2px 4px;filter:saturate(1.04) contrast(1.02)"/>
+        </div>
+      </div>
+      <div class="md:col-span-6">
+        <p class="font-mono text-[11px] tracking-[.22em] uppercase text-accent" data-reveal>Autour du couvent</p>
+        <h2 class="font-display font-semibold lapidary mt-3 leading-tight" style="font-size:clamp(1.9rem,4.5vw,3rem)" data-reveal>Le domaine et les environs</h2>
+        <ul class="mt-7 grid sm:grid-cols-2 gap-x-8 gap-y-3 text-ink leading-relaxed" data-reveal>
+          <li class="flex gap-3"><span class="text-accent mt-1">✦</span> Piscine chauffee en travertin</li>
+          <li class="flex gap-3"><span class="text-accent mt-1">✦</span> Parking prive sur la propriete</li>
+          <li class="flex gap-3"><span class="text-accent mt-1">✦</span> WiFi dans les espaces communs</li>
+          <li class="flex gap-3"><span class="text-accent mt-1">✦</span> Paniers pique-nique sur demande</li>
+          <li class="flex gap-3"><span class="text-accent mt-1">✦</span> Salon, bibliotheque et jeux</li>
+          <li class="flex gap-3"><span class="text-accent mt-1">✦</span> Vue panoramique sur le golfe</li>
+        </ul>
+        <p class="text-ink-2 mt-6 leading-[1.8] text-[1.05rem]" data-reveal>
+          A quelques minutes, les plages de Pero, Chiuni et Menasina deroulent leur sable face a la mer. Le village de Cargese, ses deux eglises et son petit port sont a trois kilometres.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. LA PAROLE (proof) -->
+  <section id="la-parole" data-mark="LA PAROLE" class="relative py-24 sm:py-32 px-6 sm:px-10">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="font-display text-accent text-6xl leading-none mb-4 lapidary" data-reveal>&ldquo;</div>
+      <blockquote class="font-display italic lapidary leading-snug" style="font-size:clamp(1.6rem,3.6vw,2.6rem)" data-reveal>
+        Des hotes accueillants et genereux, une table d'exception ou tout vient du jardin. Un lieu de pierre et de lumiere que l'on quitte a regret.
+      </blockquote>
+      <div class="mt-10 flex items-center justify-center gap-5" data-reveal>
+        <span class="font-display font-semibold text-accent" style="font-size:clamp(2.4rem,6vw,3.6rem)">4,9</span>
+        <span class="text-left">
+          <span class="block text-[#C9923E] tracking-[.1em]">★★★★★</span>
+          <span class="block font-mono text-[11px] tracking-[.18em] uppercase text-ink-2 mt-1">sur 54 avis Google</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. LE CLOITRE (contact) -->
+  <section id="le-cloitre" data-mark="LE CLOITRE" class="relative py-20 sm:py-28 px-6 sm:px-10" style="background:linear-gradient(0deg, rgba(38,53,42,.05), transparent)">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-14 items-start md:pl-6">
+      <div>
+        <p class="font-mono text-[11px] tracking-[.22em] uppercase text-accent" data-reveal>Le bout du chemin</p>
+        <h2 class="font-display font-semibold lapidary mt-3 leading-tight" style="font-size:clamp(1.9rem,4.5vw,3rem)" data-reveal>Pour franchir le portail</h2>
+        <p class="text-ink-2 mt-5 leading-relaxed" data-reveal>La reservation se fait directement aupres de Francois et Coco, par telephone ou par courriel. Ils repondent avec plaisir a chacune de vos questions.</p>
+
+        <div class="mt-8 space-y-5">
+          <a href="tel:+33608561253" class="block group" data-reveal>
+            <span class="font-mono text-[10px] tracking-[.2em] uppercase text-ink-2">Telephone</span>
+            <span class="block font-display font-semibold lapidary group-hover:text-accent transition-colors" style="font-size:clamp(1.8rem,5vw,2.6rem)">06 08 56 12 53</span>
+          </a>
+          <a href="mailto:ucuventudipaomia@gmail.com" class="block group" data-reveal>
+            <span class="font-mono text-[10px] tracking-[.2em] uppercase text-ink-2">Courriel</span>
+            <span class="block font-display text-xl sm:text-2xl group-hover:text-accent transition-colors break-words">ucuventudipaomia@gmail.com</span>
+          </a>
+          <div data-reveal>
+            <span class="font-mono text-[10px] tracking-[.2em] uppercase text-ink-2">Adresse</span>
+            <span class="block font-display text-xl sm:text-2xl">Chemin de Paomia, 20130 Cargese</span>
+          </div>
+        </div>
+
+        <div class="canon mt-8 p-5" data-reveal>
+          <p class="text-ink leading-relaxed text-[.98rem]">Ouvert en saison, de mai a octobre. Arrivee a partir de 18h, l'heure des Vepres, quand la lumiere dore la pierre.</p>
+        </div>
+
+        <a href="tel:+33608561253" class="inline-block mt-7 btn-accent font-mono text-xs tracking-[.16em] uppercase px-7 py-4" data-reveal>Reserver votre sejour</a>
+      </div>
+
+      <div data-reveal>
+        <div class="border border-line p-2" style="border-radius:8px 4px 6px 3px;background:rgba(255,255,255,.3)">
+          <iframe class="map-frame w-full" style="border:0;height:440px" loading="lazy"
+                  title="Localisation de U Cuventu Di Paomia a Cargese"
+                  src="https://maps.google.com/maps?q=42.1432564,8.6395951&z=14&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="relative z-10 border-t border-line py-14 px-6 sm:px-10 text-center">
+  <svg class="mx-auto mb-6 w-14 h-14 opacity-70" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <path d="M14 50 C 28 42, 36 30, 40 14" stroke="#6E7466" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M40 14 c 5 -3, 12 -3, 16 1 c -6 3, -11 2, -16 -1Z" stroke="#6E7466" stroke-width="1.1" fill="none"/>
+    <path d="M34 26 c -5 -2, -12 -1, -16 3 c 6 2, 11 1, 16 -3Z" stroke="#6E7466" stroke-width="1.1" fill="none"/>
+    <path d="M37 19 c 5 -2, 12 -1, 16 3 c -6 2, -11 1, -16 -3Z" stroke="#6E7466" stroke-width="1.1" fill="none"/>
+  </svg>
+  <p class="font-display font-semibold lapidary" style="font-size:clamp(1.6rem,5vw,2.4rem)">U Cuventu Di Paomia</p>
+  <p class="font-mono text-[11px] tracking-[.18em] uppercase text-ink-2 mt-3">Cargese · Corse-du-Sud · 4,9/5</p>
+  <p class="font-mono text-xs text-ink-2 mt-2">
+    <a href="tel:+33608561253" class="hover:text-accent transition-colors">06 08 56 12 53</a>
+    <span class="mx-2">·</span>
+    <a href="mailto:ucuventudipaomia@gmail.com" class="hover:text-accent transition-colors">ucuventudipaomia@gmail.com</a>
+  </p>
+  <p class="text-[11px] text-ink-2/80 mt-6">Site realise avec soin.</p>
+</footer>
+
+<script type="module">
+  document.documentElement.classList.add('js-ready');
+
+  import { animate, inView, scroll } from 'https://cdn.jsdelivr.net/npm/motion@10.18.0/+esm';
+  import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/+esm';
+
+  const lenis = new Lenis({ duration: 1.25, smoothWheel: true });
+  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  // anchors via lenis
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      const target = document.querySelector(id);
+      if (target){ e.preventDefault(); lenis.scrollTo(target, { offset: -10 }); }
+    });
+  });
+
+  // reveals
+  inView('[data-reveal]', el => {
+    animate(el, { opacity:[0,1], transform:['translateY(16px)','translateY(0)'] },
+            { duration:0.5, easing:[0.2,0.7,0.2,1] });
+  }, { margin: '0px 0px -8% 0px' });
+
+  // H1 grave lettre par lettre
+  document.querySelectorAll('.grave span').forEach((s, i) => {
+    animate(s, { opacity:[0,1], transform:['translateY(10px)','translateY(0)'] },
+            { duration:0.45, delay: 0.25 + i*0.05, easing:[0.2,0.7,0.2,1] });
+  });
+
+  // hero parallax
+  const hero = document.querySelector('#hero-image');
+  if (hero) scroll(animate(hero, { transform:['translateY(0)','translateY(-9%)'] }),
+                   { target: document.querySelector('#le-portail'), offset:['start start','end start'] });
+
+  // FIL DU SENTIER : bornes-jalons + remplissage au scroll
+  const sections = Array.from(document.querySelectorAll('section[data-mark]'));
+  const VB = 1000;
+  const marksGroup = document.getElementById('trail-marks');
+  // path de reference pour positionner les bornes le long de la courbe
+  const trailPath = document.querySelector('#trail path');
+  const pathLen = trailPath.getTotalLength();
+  const markEls = [];
+
+  sections.forEach((sec, i) => {
+    const t = sections.length > 1 ? i / (sections.length - 1) : 0;
+    const pt = trailPath.getPointAtLength(pathLen * t);
+    const ns = 'http://www.w3.org/2000/svg';
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', pt.x);
+    c.setAttribute('cy', pt.y);
+    c.setAttribute('r', 4.5);
+    c.setAttribute('fill', '#EFEDE4');
+    c.setAttribute('stroke', '#D6D0BF');
+    c.setAttribute('stroke-width', '1.6');
+    c.style.transition = 'fill .25s ease, stroke .25s ease, transform .3s ease';
+    c.style.transformOrigin = pt.x + 'px ' + pt.y + 'px';
+    marksGroup.appendChild(c);
+
+    const label = document.createElementNS(ns, 'text');
+    label.setAttribute('x', pt.x + 12);
+    label.setAttribute('y', pt.y + 3);
+    label.setAttribute('class', 'label');
+    label.textContent = sec.dataset.mark;
+    marksGroup.appendChild(label);
+
+    markEls.push(c);
+  });
+
+  const fill = document.getElementById('trail-fill');
+  let active = -1;
+  function updateTrail(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    fill.setAttribute('height', (VB * p).toFixed(1));
+    // borne active = derniere section passee
+    let idx = 0;
+    sections.forEach((sec, i) => {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= window.innerHeight * 0.4) idx = i;
+    });
+    if (idx !== active){
+      markEls.forEach((c, i) => {
+        const on = i <= idx;
+        c.setAttribute('fill', on ? '#C9923E' : '#EFEDE4');
+        c.setAttribute('stroke', on ? '#C9923E' : '#D6D0BF');
+        if (i === idx){
+          c.style.transform = 'scale(1.15)';
+          setTimeout(() => { c.style.transform = 'scale(1)'; }, 320);
+        } else {
+          c.style.transform = 'scale(1)';
+        }
+      });
+      active = idx;
+    }
+  }
+  lenis.on('scroll', updateTrail);
+  window.addEventListener('resize', updateTrail);
+  updateTrail();
+
+  // HEURES CANONIALES
+  const HOURS = [
+    [0,'Matines'],[3,'Laudes'],[6,'Prime'],[9,'Tierce'],
+    [12,'Sexte'],[15,'None'],[18,'Vepres'],[21,'Complies']
+  ];
+  function canonical(){
+    const d = new Date();
+    const h = d.getHours();
+    let best = HOURS[0];
+    for (const entry of HOURS){ if (h >= entry[0]) best = entry; }
+    document.getElementById('canon-name').textContent = best[1];
+    document.getElementById('canon-time').textContent =
+      String(h).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
+  canonical();
+  setInterval(canonical, 60000);
+</script>
+</body>
+</html>
